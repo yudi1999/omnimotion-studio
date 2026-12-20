@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>OmniMotion AI Studio - Video, Animation & Anime Engine</title>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css?v=1.9.11">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="brand-icon">✨</div>
+        <div>
+          <h1>OmniMotion AI Studio</h1>
+          <p>AI Animation & Anime Engine • Kinetic Motion Clipper • Storytelling Visualizer</p>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+        <button id="btnApiAuthStatus" type="button" onclick="openAuthModal()" style="background: rgba(245, 158, 11, 0.14); color: #FBBF24; border: 1px solid rgba(245, 158, 11, 0.4); padding: 10px 14px; border-radius: 10px; font-size: 13px; font-weight: 800; cursor: pointer;">
+          🔒 API Key
+        </button>
+        <a href="http://127.0.0.1:4173/p/podcast-motlab/" target="_blank" style="color: #00DFD8; text-decoration: none; font-size: 14px; font-weight: 700; background: rgba(0, 223, 216, 0.1); padding: 10px 18px; border-radius: 10px; border: 1px solid rgba(0, 223, 216, 0.3);">
+          Buka Motlab Viewer ↗
+        </a>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+      <button class="tab-btn active" onclick="switchTab('youtube', this)">
+        <span>🔗</span> Video & Podcast Clipper (AI Viral Moments)
+      </button>
+      <button class="tab-btn" onclick="switchTab('podcast', this)">
+        <span>🎙️</span> Podcast Studio (PodKabar)
+      </button>
+      <button class="tab-btn" onclick="switchTab('quotes', this)">
+        <span>✍️</span> Status Kata-Kata
+      </button>
+    </div>
+
+    <div class="grid">
+      <!-- Left Panel: Mode Controls -->
+      <div class="card">
+        <!-- MODE 1: YOUTUBE LINK -->
+        <div id="tab-youtube" class="tab-content active">
+          <div class="card-title">🔗 YouTube Clipper (AI Auto-Find Viral Moments)</div>
+          <p style="font-size: 13px; color: var(--text-dim); margin-bottom: 20px;">
+            Tempel link video YouTube. AI akan <b>memindai seluruh percakapan podcast</b> (meskipun berdurasi 1–2 jam), menilai energi & retensi kata, lalu <b>memilih momen paling viral secara otomatis</b>!
+          </p>
+
+          <form onsubmit="handleYoutubeClipper(event)">
+            <div class="form-group">
+              <label>1. Link Video YouTube & Target Durasi Klip</label>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <input type="url" id="ytUrl" placeholder="https://www.youtube.com/watch?v=..." style="flex: 2; min-width: 220px;" required>
+                <select id="ytScanDuration" style="width: 130px;">
+                  <option value="30">⏱️ 30 Detik</option>
+                  <option value="45">⏱️ 45 Detik</option>
+                  <option value="60" selected>⏱️ 60 Detik</option>
+                </select>
+                <button type="button" class="btn-action" onclick="fetchYtInfoAndScan()">🔍 SCAN MOMEN VIRAL</button>
+              </div>
+            </div>
+
+            <!-- Video Info Card -->
+            <div id="ytInfoCard" class="info-card" style="display: none;">
+              <img id="ytThumb" class="info-thumb" src="" alt="Thumbnail">
+              <div>
+                <div id="ytTitle" style="font-weight: 700; font-size: 14px;">Judul Video</div>
+                <div id="ytChannel" style="font-size: 12px; color: var(--text-dim);">Channel • Durasi Total: 0s</div>
+              </div>
+            </div>
+
+            <!-- AI Detected Viral Moments -->
+            <div id="momentsContainer" style="display: none; margin-top: 20px;">
+              <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">
+                <label style="color: #00DFD8; margin-bottom: 0;">🎯 MOMEN VIRAL TERPILIH OLEH AI (Klik untuk Pilih atau Centang untuk Batch)</label>
+                <button type="button" onclick="toggleAllMoments()" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.2); color: #e2e8f0; padding: 4px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;">
+                  ☑️ Pilih / Batal Semua
+                </button>
+              </div>
+              <div id="momentsList" class="moment-list">
+                <!-- Dynamically populated -->
+              </div>
+              <button type="button" id="btnYtBatch" onclick="handleBatchYoutubeClipper()" class="btn-action" style="width: 100%; margin-top: 10px; padding: 11px; background: linear-gradient(135deg, #00DFD8, #7928CA); font-size: 12.5px;">
+                ⚡ GENERATE SEMUA MOMEN TERCENTANG SEKALIGUS (BATCH)
+              </button>
+            </div>
+
+            <!-- Manual / Editable Clip Controls -->
+            <div style="display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 10px; margin-top: 16px;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>Waktu Mulai (MM:SS)</label>
+                <input type="text" id="selectedStartTime" value="00:00" placeholder="00:00">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>Durasi (Detik)</label>
+                <input type="number" id="selectedDuration" value="45" min="10" max="120">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>Judul Hook Atas (Opsional)</label>
+                <input type="text" id="ytHookTitle" placeholder="Otomatis dari AI jika kosong">
+              </div>
+            </div>
+
+            <div class="form-group" style="margin-top: 14px;">
+              <label>Mode Subtitle (Anti Double Subtitle)</label>
+              <select id="ytCaptionMode">
+                <option value="auto" selected>🤖 Auto-Deteksi (Sembunyikan jika video YouTube sudah punya subtitle)</option>
+                <option value="always">📝 Selalu Tampilkan Kinetic Subtitle</option>
+                <option value="off">🔇 Matikan Subtitle Tambahan</option>
+              </select>
+            </div>
+
+            <div class="form-group" style="margin-top: 20px;">
+              <label>Pilih Preset Motion Style</label>
+              <div class="preset-grid">
+                <div class="preset-card active" onclick="selectPreset('renx_cinematic', this)">
+                  <div class="preset-name">🎬 Clippo / Renx Cinematic</div>
+                  <div class="preset-desc">Video utuh 16:9 di tengah (tidak kepotong) + musik lo-fi santai & teks putih bersih. Cocok untuk podcast 2 orang.</div>
+                </div>
+                <div class="preset-card" onclick="selectPreset('tekotok_cartoon', this)">
+                  <div class="preset-name">⚡ Tekotok 2D Animasi</div>
+                  <div class="preset-desc">Karakter kartun Beto bergerak di layar dengan papan topik & teks besar memantul. Cocok untuk komedi/cerita.</div>
+                </div>
+                <div class="preset-card" onclick="selectPreset('hormozi', this)">
+                  <div class="preset-name">⚡ Alex Hormozi</div>
+                  <div class="preset-desc">Video full layar ikut wajah + teks kuning-hijau besar memantul cepat. Cocok untuk edukasi, bisnis & motivasi.</div>
+                </div>
+                <div class="preset-card" onclick="selectPreset('mrbeast', this)">
+                  <div class="preset-name">🔥 MrBeast Style</div>
+                  <div class="preset-desc">Video full layar ikut wajah + teks biru-kuning tebal & emoji besar. Cocok untuk konten seru, challenge & viral.</div>
+                </div>
+                <div class="preset-card" onclick="selectPreset('minimal_luxe', this)">
+                  <div class="preset-name">🍸 Minimal Luxe</div>
+                  <div class="preset-desc">Video full layar + teks emas elegan kalem tanpa norak. Cocok untuk obrolan mendalam, filsafat & lifestyle.</div>
+                </div>
+                <div class="preset-card" onclick="selectPreset('cyberpunk', this)">
+                  <div class="preset-name">🤖 Cyberpunk Tech</div>
+                  <div class="preset-desc">Video full layar + efek neon biru-pink futuristik. Cocok untuk bahas AI, teknologi, crypto & coding.</div>
+                </div>
+                <div class="preset-card" onclick="selectPreset('noir_documentary', this)">
+                  <div class="preset-name">🕵️ Dark Noir Cinematic</div>
+                  <div class="preset-desc">Video utuh 16:9 di tengah dengan nuansa gelap & aksen merah tegas. Cocok untuk misteri, kasus & dokumenter.</div>
+                </div>
+                <div class="preset-card" onclick="selectPreset('neon_gaming', this)">
+                  <div class="preset-name">🎮 Neon Gaming Hype</div>
+                  <div class="preset-desc">Video full layar + teks hijau neon & ungu berenergi tinggi. Cocok untuk klip gaming, esports & reaksi heboh.</div>
+                </div>
+                <div class="preset-card" onclick="selectPreset('breaking_news', this)">
+                  <div class="preset-name">🚨 Breaking Viral</div>
+                  <div class="preset-desc">Video full layar + gaya berita darurat merah-kuning mencolok. Cocok untuk berita panas, drama & opini tegas.</div>
+                </div>
+                <div class="preset-card" onclick="selectPreset('retro_vhs', this)">
+                  <div class="preset-name">📼 Retro VHS 90s</div>
+                  <div class="preset-desc">Video full layar + warna hangat oranye-pink gaya kaset 90-an. Cocok untuk nostalgia, musik & cerita santai.</div>
+                </div>
+                <div class="preset-card" onclick="selectPreset('split_screen', this)">
+                  <div class="preset-name">🎙️ Split-Screen 2 Pembicara</div>
+                  <div class="preset-desc">Layar dibagi atas-bawah (kiri di atas, kanan di bawah) dengan garis neon. Cocok untuk podcast 2 orang kiri-kanan.</div>
+                </div>
+                <div class="preset-card" onclick="selectPreset('motion_explainer', this)">
+                  <div class="preset-name">✨ Motion Explainer Pro</div>
+                  <div class="preset-desc">Gaya TikTok Tech: latar grid gelap, badge 01/05 di kiri atas, visualizer kanan atas & subtitle highlight pill.</div>
+                </div>
+              </div>
+              <div id="presetExplainBox" style="margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: rgba(0, 223, 216, 0.08); border: 1px solid rgba(0, 223, 216, 0.3); font-size: 12.5px; line-height: 1.55; color: #e2e8f0;">
+                <b>💡 Info Gaya Dipilih (Clippo / Renx Cinematic):</b> Video asli tampil utuh 16:9 di tengah layar (wajah semua pembicara terlihat, tidak terpotong) dengan latar belakang blur estetik, judul besar di atas, dan musik lo-fi pelan. Paling aman untuk podcast 2–3 orang.
+              </div>
+            </div>
+
+            <button type="submit" id="btnYtSubmit" class="btn-generate">
+              🚀 POTONG MOMEN VIRAL INI & JADIKAN SHORT
+            </button>
+          </form>
+        </div>
+
+        <!-- MODE 3C: DEDICATED PODCAST BERITA STUDIO (PODTOON / CLOSE THE DOOR) -->
+        <div id="tab-podcast" class="tab-content">
+          <div class="card-title">🎙️ Studio Podcast — PODKABAR</div>
+          <p style="font-size: 13px; color: var(--text-dim); margin-bottom: 18px;">
+            Modul khusus <b>Media Berita & Podcast Animasi</b> (gaya <i>PodTOON</i> & <i>Close The Door</i>): lip-sync audio-reactive, meja studio + neon <b>ON AIR</b>, split-screen debat, intro/outro CTA, serta otomatis menghasilkan file metadata YouTube/TikTok/IG!
+          </p>
+
+          <div style="background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(245, 158, 11, 0.14)); padding: 20px; border-radius: 16px; margin-bottom: 20px; border: 2px solid #F59E0B; box-shadow: 0 0 28px rgba(245, 158, 11, 0.18);">
+            <div style="font-weight: 900; color: #FDE68A; font-size: 15px; margin-bottom: 12px;">
+              📰 PRODUKSI EPISODE PODCAST BERITA
+            </div>
+            <div class="form-group">
+              <label>1. Topik / Isu Berita Utama</label>
+              <div class="story-controls-row" style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <input type="text" id="podIdea" value="" placeholder="Masukkan topik berita atau isu hangat hari ini..." style="flex: 2; min-width: 240px;">
+                <select id="podTone" style="width: 225px;">
+                  <option value="tongkrongan" selected>☕ Gaya: Tongkrongan Natural (Umum)</option>
+                  <option value="storytelling">🎭 Gaya: Storytelling (Curiosity Gap)</option>
+                  <option value="investigasi">📰 Gaya: Investigasi Santai</option>
+                  <option value="debat">🔥 Gaya: Debat Panas 2 Sisi</option>
+                </select>
+                <select id="podMinDuration" onchange="onPodDurationChange()" style="width: 215px;">
+                  <option value="60" selected>⏱️ Durasi: Min 1 Menit (8 Segmen)</option>
+                  <option value="90">📺 Durasi: Mendalam ~1.5 Menit (12)</option>
+                  <option value="180">🎬 Durasi: Panjang ~3 Menit (26)</option>
+                  <option value="300">🎬 Durasi: YouTube 5 Menit (44)</option>
+                  <option value="360">🎬 Durasi: YouTube 6 Menit (52)</option>
+                  <option value="30">⚡ Durasi: Kilat ~30 Detik (4)</option>
+                </select>
+                <div style="display: flex; align-items: center; gap: 6px; background: rgba(15,23,42,0.75); border: 1px solid rgba(255,255,255,0.16); border-radius: 10px; padding: 0 10px;">
+                  <span style="font-size: 12px; color: var(--text-dim); font-weight: 700; white-space: nowrap;">Segmen:</span>
+                  <input type="number" id="podCount" min="2" max="60" value="8" style="width: 58px; padding: 10px 4px; border: none; background: transparent; text-align: center; font-weight: 800;">
+                </div>
+              </div>
+            </div>
+
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-bottom: 12px; padding: 10px 12px; background: rgba(15,23,42,0.65); border: 1px solid rgba(56,189,248,0.28); border-radius: 10px;">
+              <span style="font-size: 12px; font-weight: 800; color: #38BDF8;">Radar Berita Viral:</span>
+              <select id="podNewsCategory" style="width: 190px; padding: 7px 10px; font-size: 12px;">
+                <option value="all" selected>Semua Berita Terbaru</option>
+                <option value="ekonomi">Ekonomi, Rupiah &amp; Gaji</option>
+                <option value="kebijakan">Kebijakan &amp; Isu Publik</option>
+                <option value="tekno">Tekno, AI &amp; Siber</option>
+              </select>
+              <button type="button" id="btnPodRadar" onclick="fetchPodcastTrendingRadar()" style="background: linear-gradient(135deg, #0284C7, #38BDF8); border: none; color: #fff; padding: 7px 14px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;">
+                Cari 3 Isu Viral Hari Ini
+              </button>
+              <div id="podNewsRadarBox" style="display: none; width: 100%; margin-top: 8px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 8px;"></div>
+            </div>
+
+            <div class="story-controls-row" style="display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 14px;">
+              <select id="podCastPair" onchange="onPodCastPairChange()" style="flex: 1; min-width: 175px;">
+                <option value="solo_raka">Solo Storyteller: Raka</option>
+                <option value="solo_dimas">Solo Storyteller: Dimas</option>
+                <option value="solo_kael">Solo Storyteller: Bang Kael</option>
+                <option value="solo_sari">Solo Storyteller: Sari</option>
+                <option value="solo_dito">Solo Storyteller: Dito</option>
+                <option value="raka_dimas" selected>🧢 Raka & 😎 Dimas</option>
+                <option value="raka_dito">🧢 Raka & 🤓 Dito</option>
+                <option value="raka_sari">🧢 Raka & 👩 Sari (Guest)</option>
+                <option value="raka_kael">🧢 Raka & 🧥 Bang Kael</option>
+                <option value="auto">👥 Pemeran: Auto</option>
+              </select>
+              <select id="podStudioTheme" style="flex: 1; min-width: 225px;">
+                <option value="futuristic" selected>🚀 Tema: Futuristic LED (Blue &amp; Purple)</option>
+                <option value="dark">🖤 Tema: Close The Door Dark</option>
+                <option value="warm">🎨 Tema: PodTOON Warm</option>
+                <option value="neon">⚡ Tema: Cyber Neon</option>
+              </select>
+              <select id="podAspectRatio" onchange="onPodAspectRatioChange()" style="flex: 1; min-width: 195px;">
+                <option value="9:16" selected>📱 Format: 9:16 (TT/IG/Shorts)</option>
+                <option value="16:9">📺 Format: 16:9 (YouTube Berita)</option>
+                <option value="both">🔥 Render Keduanya (9:16 + 16:9)</option>
+              </select>
+              <select id="podSceneStyle" style="flex: 1; min-width: 185px;" title="Variasi latar visual (khususnya untuk mode Solo Storyteller)">
+                <option value="podcast_studio" selected>Latar: Studio Podcast</option>
+                <option value="office">Latar: Kantor / Ruang Kerja</option>
+                <option value="room">Latar: Ruang Santai</option>
+                <option value="cafe">Latar: Kafe</option>
+                <option value="auto">Latar: Rotasi Otomatis (Solo)</option>
+              </select>
+              <select id="podBgmMood" style="flex: 1; min-width: 185px;" title="Musik latar pelan dengan auto-ducking saat narator bicara">
+                <option value="tension" selected>BGM: Tegangan / Berita</option>
+                <option value="lofi">BGM: Lo-Fi Santai</option>
+                <option value="none">BGM: Tanpa Musik</option>
+              </select>
+              <select id="podFps" style="width: 175px;" title="30 FPS memangkas waktu render ~50% untuk video panjang 16:9">
+                <option value="60" selected>60 FPS (Smooth)</option>
+                <option value="30">30 FPS (Cepat 2x)</option>
+              </select>
+              <select id="podEngineVersion" style="width: 215px;" title="Pilih Engine Animasi Studio (V1 Classic atau V2 Comic Vector terpisah)">
+                <option value="v1" selected>Engine: V1 Classic</option>
+                <option value="v2">Engine: V2 Comic Vector (Beta)</option>
+              </select>
+              <select id="podAiModel" style="flex: 1; min-width: 215px;" title="Pilih Model AI Produser (Groq)">
+                <option value="openai/gpt-oss-120b" selected>Groq: GPT-OSS 120B (Aktif)</option>
+                <option value="qwen/qwen3.8-27b">Groq: Qwen 3.8 27B</option>
+                <option value="openai/gpt-oss-20b">Groq: GPT-OSS 20B (Cepat)</option>
+              </select>
+              <button type="button" id="btnPodAiGen" class="btn-action" style="background: linear-gradient(135deg, #F59E0B, #EF4444);" onclick="generatePodcastNewsScript()">✨ BUAT NASKAH BERITA</button>
+            </div>
+            <div id="podAiBadge" style="display: none; font-size: 12px; color: #38BDF8; font-weight: 700; margin-bottom: 12px; padding: 8px 12px; background: rgba(15,23,42,0.75); border-radius: 8px; border-left: 3px solid #F59E0B;"></div>
+
+            <div class="story-two-col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px;">
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>2. Judul Episode Podcast Berita</label>
+                <input type="text" id="podTitle" value="PODKABAR: ISU TERBARU" placeholder="Judul berita yang tampil di layar & metadata">
+              </div>
+              <div class="form-group" style="margin-bottom: 0;">
+                <label>Branding Channel &amp; Watermark</label>
+                <div style="display: flex; gap: 6px;">
+                  <input type="text" id="podChannelName" value="PODKABAR" placeholder="Nama Channel" style="flex: 1;">
+                  <input type="text" id="podWatermark" value="@podcastraka" placeholder="Watermark (opsional)" style="flex: 1;">
+                </div>
+                <input type="text" id="podSources" value="" placeholder="Sumber Berita (pisahkan koma, misal: CNBC Indonesia, detikcom)" style="margin-top: 6px; width: 100%;">
+              </div>
+            </div>
+
+            <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; gap: 10px; flex-wrap: wrap;">
+              <label style="margin-bottom: 0; color: #FBBF24;">3. Segmen / Dialog Berita (Otomatis Set Podcast Studio)</label>
+              <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+                <label style="display: flex; align-items: center; gap: 6px; margin: 0; font-size: 11.5px; color: #38BDF8; cursor: pointer;">
+                  <input type="checkbox" id="podCleanMode" checked style="width: 15px; height: 15px;">
+                  <span>✨ Mode Sinematik Bersih (Tanpa Teks/Logo Acak)</span>
+                </label>
+                <button type="button" onclick="copyPodcastAiPrompt()" style="background: rgba(56,189,248,0.18); border: 1px solid #38BDF8; color: #38BDF8; padding: 5px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer;">
+                  📋 Salin Prompt Video AI 4K
+                </button>
+                <button type="button" onclick="downloadPodcastJson()" style="background: rgba(16,185,129,0.18); border: 1px solid #10B981; color: #6EE7B7; padding: 5px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer;">
+                  💾 Download JSON
+                </button>
+                <button type="button" onclick="document.getElementById('podJsonUpload').click()" style="background: rgba(168,85,247,0.18); border: 1px solid #A855F7; color: #E9D5FF; padding: 5px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer;">
+                  📂 Upload JSON
+                </button>
+                <input type="file" id="podJsonUpload" accept=".json,application/json" style="display:none;" onchange="importPodcastJson(event)">
+                <button type="button" id="btnAutoChartNews" onclick="autoEnrichPodcastChartsAndNews()" style="background: rgba(56,189,248,0.18); border: 1px solid #38BDF8; color: #BAE6FD; padding: 5px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer;">📊 Auto Berita & Grafik</button>
+                <button type="button" id="btnSmartAiMotion" onclick="smartEnrichPodcastMotion()" style="background: rgba(16,185,129,0.18); border: 1px solid #10B981; color: #A7F3D0; padding: 5px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer;">✨ Smart AI Motion SVG</button>
+                <button type="button" onclick="clearAllPodcastScenes()" style="background: rgba(239,68,68,0.16); border: 1px solid #EF4444; color: #FCA5A5; padding: 5px 12px; border-radius: 8px; font-size: 11px; font-weight: 800; cursor: pointer;">
+                  🗑️ Hapus Semua
+                </button>
+              </div>
+            </div>
+            <div id="podScenesList" style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 10px;"></div>
+            <div style="display: flex; justify-content: flex-end; align-items: center; gap: 8px; margin-bottom: 14px;">
+              <button type="button" id="btnAddPodcastScene" onclick="addPodcastScene()" style="width: 100%; background: rgba(245,158,11,0.14); border: 1.5px dashed rgba(245,158,11,0.75); color: #FDE68A; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; font-weight: 800; cursor: pointer; text-align: center;">
+                ➕ Tambah Segmen
+              </button>
+            </div>
+
+            <div class="story-two-col" style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+              <button type="button" id="btnAutoPodRender" onclick="autoGenerateAndRenderPodcast()" class="btn-generate" style="margin-top: 0; background: linear-gradient(135deg, #EF4444, #F59E0B);">
+                ⚡ AI BUAT BERITA & LANGSUNG RENDER
+              </button>
+              <button type="button" id="btnRenderPod" onclick="handleRenderPodcastNews()" class="btn-generate" style="margin-top: 0; background: linear-gradient(135deg, #F59E0B, #10B981);">
+                🎬 RENDER PODCAST BERITA SEKARANG
+              </button>
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 10px; flex-wrap: wrap;">
+              <button type="button" id="btnPodPreviewThumb" onclick="previewPodcastThumb()" class="btn-generate" style="flex: 1; min-width: 200px; margin-top: 0; background: linear-gradient(135deg, #0EA5E9, #6366F1); padding: 10px 14px; font-size: 13px;">
+                Cek Thumbnail (~5 Detik)
+              </button>
+              <button type="button" id="btnStopPodRender" onclick="stopActiveRender()" class="btn-generate" style="flex: 1; min-width: 200px; margin-top: 0; background: linear-gradient(135deg, #DC2626, #991B1B); padding: 10px 14px; font-size: 13px;">
+                ?? HENTIKAN GENERATE / RENDER
+              </button>
+            </div>
+            <div id="podThumbPreviewBox" style="display: none; margin-top: 12px; padding: 12px; background: rgba(15,23,42,0.85); border: 1px solid rgba(56,189,248,0.4); border-radius: 12px; text-align: center;">
+              <div style="font-size: 12px; font-weight: 800; color: #38BDF8; margin-bottom: 8px;">Preview Thumbnail (Hero Bento Frame)</div>
+              <img id="podThumbPreviewImg" src="" alt="Preview Thumbnail" style="max-height: 420px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.18);">
+            </div>
+
+            <div style="margin-top: 16px; padding: 14px; background: rgba(15,23,42,0.72); border: 1px solid rgba(245,158,11,0.35); border-radius: 12px;">
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 8px;">
+                <span style="font-size: 13px; font-weight: 900; color: #FDE68A;">Antrean Batch Render &amp; Auto-Kirim Telegram</span>
+                <button type="button" onclick="loadPodcastBatchJsonList()" style="background: rgba(245,158,11,0.18); border: 1px solid #F59E0B; color: #FDE68A; padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 700; cursor: pointer;">
+                  Refresh Daftar JSON
+                </button>
+              </div>
+              <div id="podBatchJsonList" style="max-height: 170px; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 6px; margin-bottom: 10px;"></div>
+              <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                <label style="display: flex; align-items: center; gap: 6px; margin: 0; font-size: 12px; color: #38BDF8; cursor: pointer;">
+                  <input type="checkbox" id="podBatchSendTelegram" checked style="width: 15px; height: 15px;">
+                  <span>Kirim otomatis MP4 + Thumbnail ke Telegram tiap selesai</span>
+                </label>
+                <button type="button" id="btnPodBatchStart" onclick="startPodcastBatchRender()" style="background: linear-gradient(135deg, #10B981, #059669); border: none; color: #fff; padding: 8px 16px; border-radius: 8px; font-size: 12px; font-weight: 800; cursor: pointer;">
+                  Render Antrean Terpilih
+                </button>
+              </div>
+              <div id="podBatchStatusBox" style="display: none; margin-top: 10px; font-size: 12px; color: #E2E8F0; background: rgba(2,6,23,0.75); padding: 10px; border-radius: 8px; border-left: 3px solid #10B981;"></div>
+            </div>
+          </div>
+        </div>
+
+        
+      
+        <!-- MODE 3: STATUS KATA-KATA (QUOTES PNG & MP4) -->
+        <div id="tab-quotes" class="tab-content">
+          <div class="card-title">✍️ Status Kata-Kata (Poster PNG & Video BGM)</div>
+          <p style="font-size: 13px; color: var(--text-dim); margin-bottom: 18px;">
+            Buat poster quotes 9:16 (PNG) atau video status kata-kata dengan animasi teks & musik BGM (MP4) untuk Status WA, IG Story, TikTok, dan Shorts.
+          </p>
+
+          <div style="background: rgba(15,23,42,0.55); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; padding: 14px; margin-bottom: 16px;">
+            <div style="font-size: 12px; font-weight: 800; color: #FBBF24; margin-bottom: 10px;">✨ AI GENERATOR KATA-KATA (OPSIONAL)</div>
+            <div style="display: grid; grid-template-columns: 1fr 160px auto; gap: 10px; align-items: end;">
+              <div>
+                <label style="font-size: 12px;">Topik / Ide Singkat</label>
+                <input type="text" id="quoteAiTopic" placeholder="Misal: kerja diam-diam, finansial, ketenangan..." />
+              </div>
+              <div>
+                <label style="font-size: 12px;">Mood / Gaya</label>
+                <select id="quoteAiMood">
+                  <option value="malam">Catatan Malam</option>
+                  <option value="stoik">Stoik / Tenang</option>
+                  <option value="finansial">Finansial / Bisnis</option>
+                  <option value="keras">Realita Keras</option>
+                  <option value="sindir">Refleksi / Sindir Halus</option>
+                </select>
+              </div>
+              <button type="button" id="btnQuoteAiGen" onclick="generateQuoteAI()" style="background: linear-gradient(135deg, #F59E0B, #D97706); color: #000; border: none; border-radius: 10px; padding: 11px 16px; font-weight: 800; font-size: 13px; cursor: pointer; white-space: nowrap;">
+                ✨ Generate AI
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label>Teks Kata-Kata / Quotes (Tekan Enter untuk baris baru)</label>
+            <textarea id="quoteText" rows="4" placeholder="Tulis kata-kata status di sini..." style="width: 100%; box-sizing: border-box; background: rgba(2,6,23,0.7); color: #F8FAFC; border: 1px solid rgba(255,255,255,0.14); border-radius: 10px; padding: 12px; font-size: 14px; line-height: 1.5; resize: vertical;">Tenang bukan berarti kalah.
+Kadang kita cuma lagi nyiapin langkah yang nggak perlu diumumkan.</textarea>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 14px;">
+            <div class="form-group" style="margin:0;">
+              <label>Badge / Tag Atas</label>
+              <input type="text" id="quoteTag" value="CATATAN" placeholder="Misal: MINDSET" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label>Penulis / Sumber (Opsional)</label>
+              <input type="text" id="quoteAuthor" value="" placeholder="Kosongkan jika anonim" />
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label>Watermark Bawah</label>
+              <input type="text" id="quoteWatermark" value="@podkabar" placeholder="@podkabar" />
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 120px; gap: 12px; margin-bottom: 18px;">
+            <div class="form-group" style="margin:0;">
+              <label>Tema Visual</label>
+              <select id="quoteTheme">
+                <option value="obsidian_gold">Obsidian Gold (Gelap Elegan)</option>
+                <option value="midnight_editorial">Midnight Editorial (Biru Gelap)</option>
+                <option value="paper_minimal">Paper Minimal (Kertas Hangat)</option>
+                <option value="crimson_bold">Crimson Bold (Tegas Gelap)</option>
+                <option value="sage_calm">Sage Calm (Hijau Tenang)</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label>Musik Background (BGM)</label>
+              <select id="quoteBgm">
+                <option value="bgm/chill.mp3">Chill Santai (chill.mp3)</option>
+                <option value="bgm/tension.mp3">Tegang / Deep (tension.mp3)</option>
+                <option value="bgm/upbeat.mp3">Upbeat Semangat (upbeat.mp3)</option>
+                <option value="music/ambient_lofi.wav">Ambient Lo-Fi (wav)</option>
+                <option value="music/hype_beat.wav">Hype Beat (wav)</option>
+                <option value="none">Tanpa Musik (Hening)</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin:0;">
+              <label>Durasi Video</label>
+              <select id="quoteDuration">
+                <option value="10">10 detik</option>
+                <option value="12" selected>12 detik</option>
+                <option value="15">15 detik</option>
+                <option value="20">20 detik</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px;">
+            <button type="button" onclick="renderQuoteStatus('png')" style="background: rgba(56,189,248,0.18); border: 1px solid #38BDF8; color: #38BDF8; border-radius: 10px; padding: 13px 10px; font-weight: 800; font-size: 13px; cursor: pointer;">
+              🖼️ Buat Poster (PNG)
+            </button>
+            <button type="button" onclick="renderQuoteStatus('mp4')" style="background: rgba(16,185,129,0.2); border: 1px solid #10B981; color: #34D399; border-radius: 10px; padding: 13px 10px; font-weight: 800; font-size: 13px; cursor: pointer;">
+              🎬 Render Video + BGM
+            </button>
+            <button type="button" onclick="renderQuoteStatus('both')" style="background: linear-gradient(135deg, #F59E0B, #EA580C); border: none; color: #000; border-radius: 10px; padding: 13px 10px; font-weight: 800; font-size: 13px; cursor: pointer;">
+              ⚡ PNG + Video MP4
+            </button>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right Panel: Live 9:16 Player -->
+      <div class="card" style="text-align: center;">
+        <div class="card-title" style="justify-content: center;">📺 Hasil Live Preview 9:16</div>
+        
+        <div id="statusIndicator" class="status-badge">Menunggu perintah</div>
+        <p id="statusMsg" style="font-size: 13px; color: var(--text-dim); margin-bottom: 10px;">Siap memproses video podcast atau script Anda</p>
+        <div id="renderProgressWrap" style="display: none; margin: 0 auto 14px; max-width: 340px;">
+          <div style="display:flex; justify-content:space-between; font-size:11px; font-weight:800; color:#38BDF8; margin-bottom:5px;">
+            <span>Progress Render</span>
+            <span id="renderProgressPct">0%</span>
+          </div>
+          <div style="width:100%; height:9px; border-radius:999px; background:rgba(255,255,255,0.08); overflow:hidden; border:1px solid rgba(56,189,248,0.28);">
+            <div id="renderProgressBar" style="width:0%; height:100%; background:linear-gradient(90deg, #FF007A, #7928CA, #00DFD8); transition:width 0.35s ease;"></div>
+          </div>
+        </div>
+
+        <div class="preview-box">
+          <video id="previewPlayer" controls style="display: none;"></video>
+          <div id="previewPlaceholder" class="preview-placeholder">
+            <div style="font-size: 40px; margin-bottom: 10px;">🎬</div>
+            <div style="font-weight: 700;">Preview Video Vertikal</div>
+            <p style="font-size: 12px; margin-top: 4px;">Video dengan kinetic captions, emojis, dan audio waveform akan otomatis berputar di sini</p>
+          </div>
+        </div>
+
+        <div id="downloadBtnContainer" style="display: none; margin-top: 18px;">
+          <a id="downloadBtn" href="#" download style="display: block; background: #00FF66; color: #000; text-decoration: none; padding: 14px; border-radius: 12px; font-weight: 800; font-size: 15px;">
+            ⬇️ DOWNLOAD HASIL VIDEO MP4
+          </a>
+          <a id="downloadSrtBtn" href="#" download style="display: none; margin-top: 8px; background: rgba(56,189,248,0.18); border: 1px solid #38BDF8; color: #38BDF8; text-decoration: none; padding: 10px; border-radius: 10px; font-weight: 800; font-size: 13px;">
+            📝 DOWNLOAD SUBTITLE (.SRT)
+          </a>
+          <div id="thumbPreviewBox" style="display: none; margin-top: 12px; background: rgba(15,23,42,0.92); border: 1px solid rgba(251,191,36,0.4); border-radius: 12px; padding: 10px; text-align: center;">
+            <div style="font-size: 11px; font-weight: 800; color: #FBBF24; margin-bottom: 8px; text-align: left;">PREVIEW THUMBNAIL OTOMATIS</div>
+            <img id="thumbPreviewImg" src="" alt="Thumbnail Preview" style="width: 100%; max-height: 260px; object-fit: contain; border-radius: 8px; background: #020617; margin-bottom: 8px;" />
+            <a id="downloadThumbBtn" href="#" download style="display: block; background: rgba(251,191,36,0.2); border: 1px solid #FBBF24; color: #FBBF24; text-decoration: none; padding: 9px; border-radius: 9px; font-weight: 800; font-size: 13px;">
+              DOWNLOAD THUMBNAIL (.PNG)
+            </a>
+          </div>
+          <div id="metadataBox" style="display: none; margin-top: 12px; text-align: left; background: rgba(15,23,42,0.92); border: 1px solid rgba(245,158,11,0.45); border-radius: 12px; padding: 12px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 8px;">
+              <div>
+                <span style="font-size: 12px; font-weight: 900; color: #FBBF24;">✨ AUTO CAPTION SOSMED</span>
+                <span id="captionAiBadge" style="margin-left: 6px; font-size: 10px; font-weight: 700; color: #38BDF8;"></span>
+              </div>
+              <div style="display: flex; gap: 6px;">
+                <button type="button" id="btnRegenCaptions" onclick="regenerateCurrentCaptions()" style="background: rgba(56,189,248,0.18); color: #38BDF8; border: 1px solid rgba(56,189,248,0.45); border-radius: 6px; padding: 4px 9px; font-size: 11px; font-weight: 800; cursor: pointer;">🔄 Buat Ulang AI</button>
+                <button type="button" onclick="copyActiveSocialCaption()" style="background: #F59E0B; color: #000; border: none; border-radius: 6px; padding: 4px 10px; font-size: 11px; font-weight: 800; cursor: pointer;">📋 Copy Caption</button>
+                <button type="button" onclick="copyAllSocialCaptions()" style="background: rgba(16,185,129,0.22); color: #34D399; border: 1px solid rgba(16,185,129,0.45); border-radius: 6px; padding: 4px 9px; font-size: 11px; font-weight: 800; cursor: pointer;">📄 Copy Semua</button>
+              </div>
+            </div>
+            <div id="captionTabBar" style="display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px;">
+              <button type="button" class="cap-tab-btn" data-tab="tiktok" onclick="switchCaptionTab('tiktok')" style="background:#F59E0B; color:#000; border:none; border-radius:999px; padding:4px 10px; font-size:11px; font-weight:800; cursor:pointer;">🎵 TikTok</button>
+              <button type="button" class="cap-tab-btn" data-tab="instagram" onclick="switchCaptionTab('instagram')" style="background:rgba(255,255,255,0.08); color:#E2E8F0; border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:4px 10px; font-size:11px; font-weight:800; cursor:pointer;">📸 IG Reels</button>
+              <button type="button" class="cap-tab-btn" data-tab="youtube" onclick="switchCaptionTab('youtube')" style="background:rgba(255,255,255,0.08); color:#E2E8F0; border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:4px 10px; font-size:11px; font-weight:800; cursor:pointer;">▶️ YT Shorts</button>
+              <button type="button" class="cap-tab-btn" data-tab="pinned" onclick="switchCaptionTab('pinned')" style="background:rgba(255,255,255,0.08); color:#E2E8F0; border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:4px 10px; font-size:11px; font-weight:800; cursor:pointer;">💬 Pinned</button>
+              <button type="button" class="cap-tab-btn" data-tab="all" onclick="switchCaptionTab('all')" style="background:rgba(255,255,255,0.08); color:#E2E8F0; border:1px solid rgba(255,255,255,0.16); border-radius:999px; padding:4px 10px; font-size:11px; font-weight:800; cursor:pointer;">📋 Lengkap</button>
+            </div>
+            <textarea id="socialCaptionEditor" rows="7" style="width: 100%; box-sizing: border-box; background: rgba(2,6,23,0.85); color: #F1F5F9; border: 1px solid rgba(255,255,255,0.14); border-radius: 8px; padding: 9px 10px; font-family: 'Inter', monospace; font-size: 11.5px; line-height: 1.45; resize: vertical;"></textarea>
+            <pre id="metadataTextPre" style="display:none;"></pre>
+          </div>
+        </div>
+
+        <!-- Output Video History Gallery -->
+        <div style="margin-top: 22px; text-align: left; border-top: 1px solid var(--card-border); padding-top: 16px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px;">
+            <span style="font-weight: 800; font-size: 13px; color: #00DFD8;">📂 RIWAYAT VIDEO OUTPUT</span>
+            <button type="button" onclick="loadOutputGallery()" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #cbd5e1; padding: 3px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;">
+              🔄 Refresh
+            </button>
+          </div>
+          <div id="outputGalleryList" style="display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto;">
+            <div style="font-size: 12px; color: var(--text-dim);">Memuat riwayat...</div>
+          </div>
+        </div>
+        <!-- Live CMD Process Console (Di bawah Riwayat Video Output) -->
+        <div style="margin-top: 20px; text-align: left; border-top: 1px solid var(--card-border); padding-top: 16px;">
+          <div style="display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; flex-wrap: wrap;">
+            <div style="display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 12.5px; color: #00DFD8;">
+              <span style="display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #00FF66; box-shadow: 0 0 8px #00FF66;"></span>
+              LIVE TERMINAL LOG
+            </div>
+            <div style="display: flex; gap: 6px;">
+              <button type="button" onclick="stopActiveRender()" style="background: rgba(239,68,68,0.2); border: 1px solid #EF4444; color: #FCA5A5; padding: 3px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;">
+                ⏹️ Stop
+              </button>
+              <button type="button" onclick="clearCmdLogs()" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #cbd5e1; padding: 3px 10px; border-radius: 8px; font-size: 11px; font-weight: 700; cursor: pointer;">
+                🧹 Clear
+              </button>
+            </div>
+          </div>
+          <div id="cmdLogBox" style="font-family: 'Consolas', 'Courier New', monospace; font-size: 11.5px; line-height: 1.5; color: #cbd5e1; background: #030508; border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 12px; height: 210px; overflow-y: auto; white-space: pre-wrap; word-break: break-word;"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- API Key Auth Modal -->
+  <div id="authModal" style="display: none; position: fixed; inset: 0; background: rgba(3, 5, 10, 0.82); backdrop-filter: blur(8px); z-index: 9999; align-items: center; justify-content: center; padding: 20px;">
+    <div style="width: 100%; max-width: 420px; background: #0f172a; border: 1px solid rgba(0, 223, 216, 0.35); border-radius: 18px; padding: 24px; box-shadow: 0 24px 60px rgba(0,0,0,0.65);">
+      <div style="font-size: 18px; font-weight: 900; margin-bottom: 6px;">🔐 Kunci Akses OmniMotion API</div>
+      <div style="font-size: 12.5px; color: var(--text-dim); margin-bottom: 16px; line-height: 1.5;">
+        Semua endpoint <code>POST /api/*</code> kini dilindungi token. Masukkan <code>OMNIMOTION_API_KEY</code> (tersimpan di <code>.omnimotion_api_key</code> atau console server) agar render via browser/ngrok tetap aman.
+      </div>
+      <input type="password" id="apiKeyInput" placeholder="Masukkan OMNIMOTION_API_KEY..." style="width: 100%; margin-bottom: 12px; padding: 12px 14px; border-radius: 10px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,255,255,0.16); color: #fff; font-size: 14px;" onkeydown="if(event.key==='Enter') submitApiLogin()">
+      <div id="authModalErr" style="display: none; color: #f87171; font-size: 12px; font-weight: 700; margin-bottom: 10px;"></div>
+      <div style="display: flex; gap: 10px; justify-content: flex-end;">
+        <button type="button" onclick="closeAuthModal()" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18); color: #cbd5e1; padding: 10px 14px; border-radius: 10px; font-weight: 700; cursor: pointer;">Tutup</button>
+        <button type="button" onclick="submitApiLogin()" style="background: var(--accent-grad); border: none; color: #fff; padding: 10px 18px; border-radius: 10px; font-weight: 800; cursor: pointer;">Buka Akses</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js?v=2.12.0"></script>
+</body>
+</html>

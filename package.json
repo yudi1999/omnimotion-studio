@@ -1,0 +1,33 @@
+{
+  "name": "podcast-clipper",
+  "version": "1.0.0",
+  "description": "Automated vertical podcast clipper with dynamic motion captions",
+  "main": "src/index.ts",
+  "scripts": {
+    "start": "remotion preview src/index.ts",
+    "preview": "remotion preview src/index.ts",
+    "render": "remotion render src/index.ts PodcastClip out/output.mp4"
+  },
+  "keywords": [
+    "podcast",
+    "clipper",
+    "remotion",
+    "whisper",
+    "motion-captions"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "@react-three/fiber": "^8.18.0",
+    "@remotion/cli": "4.0.545",
+    "@remotion/three": "4.0.545",
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "@types/three": "^0.187.0",
+    "react": "^18.3.0",
+    "react-dom": "^18.3.0",
+    "remotion": "4.0.545",
+    "three": "^0.187.0",
+    "typescript": "^5.0.0"
+  }
+}
