@@ -44,12 +44,18 @@ cd omnimotion-studio
 # 2. Install Remotion / Node dependencies
 npm install
 
-# 3. Set environment variables (create a .env file)
-# GROQ_API_KEY=your_groq_api_key_here
+# 3. Install Python dependencies
+pip install -r requirements.txt
 
-# 4. Launch the Web Dashboard
+# 4. Configure environment variables
+cp .env.example .env
+# Edit .env and add your GROQ_API_KEY (or compatible OpenAI-format router key)
+
+# 5. Launch the Web Dashboard
 python dashboard.py
 ```
+
+> **Optional Local GPU Voice Modules:** `clipper_pro/voice_studio_worker.py`, `clipper_pro/f5_worker.py`, and `clipper_pro/rvc_voice_engine.py` are optional bridges for external local voice-cloning setups (`voice_studio/.venv`, `omnivoice`, `f5-tts`). The core dashboard, Edge-TTS synthesis, and Remotion rendering pipeline work without them.
 
 ---
 
