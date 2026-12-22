@@ -38,7 +38,7 @@ export const DynamicCaptions: React.FC<DynamicCaptionsProps> = ({ words, preset 
   const isWordJustStarted = frame === wordStartFrame;
 
   const presetName = (preset?.name || "").toLowerCase();
-  const isTekotok = presetName.includes("tekotok") || presetName.includes("cartoon");
+  const isCartoon2D = presetName.includes("beto") || presetName.includes("cartoon");
   const isLetterbox = presetName.includes("renx") || presetName.includes("clippo") || presetName.includes("cinematic");
   const isSplitScreen = presetName.includes("split");
 
@@ -46,7 +46,7 @@ export const DynamicCaptions: React.FC<DynamicCaptionsProps> = ({ words, preset 
     <div
       style={{
         position: "absolute",
-        top: isTekotok ? 1530 : isSplitScreen ? 895 : isLetterbox ? 1130 : 1290, // Floor for cartoon, divider for split, below 16:9 for letterbox, lower-third for 9:16
+        top: isCartoon2D ? 1530 : isSplitScreen ? 895 : isLetterbox ? 1130 : 1290, // Floor for cartoon, divider for split, below 16:9 for letterbox, lower-third for 9:16
         left: 0,
         right: 0,
         display: "flex",
@@ -63,11 +63,11 @@ export const DynamicCaptions: React.FC<DynamicCaptionsProps> = ({ words, preset 
           alignItems: "center",
           justifyContent: "center",
           gap: "10px 20px",
-          padding: isTekotok ? "14px 28px" : "10px 24px",
+          padding: isCartoon2D ? "14px 28px" : "10px 24px",
           borderRadius: 20,
-          background: isTekotok ? "rgba(12, 12, 18, 0.72)" : "rgba(10, 12, 18, 0.48)",
+          background: isCartoon2D ? "rgba(12, 12, 18, 0.72)" : "rgba(10, 12, 18, 0.48)",
           backdropFilter: "blur(8px)",
-          border: isTekotok ? "2px solid rgba(255, 255, 255, 0.14)" : "1px solid rgba(255, 255, 255, 0.08)",
+          border: isCartoon2D ? "2px solid rgba(255, 255, 255, 0.14)" : "1px solid rgba(255, 255, 255, 0.08)",
           boxShadow: "0 8px 24px rgba(0, 0, 0, 0.38)",
         }}
       >

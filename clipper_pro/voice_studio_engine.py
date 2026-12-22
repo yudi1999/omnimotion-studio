@@ -61,7 +61,7 @@ def ensure_worker_running(timeout_s: float = 90.0) -> None:
 
 def synthesize_voicestudio(
     text: str,
-    character: str = "tekotok",
+    character: str = "beto",
     output_path: Optional[Path] = None,
     language: str = "indonesian",
     speed: float = 1.0,
@@ -110,7 +110,7 @@ def synthesize_voicestudio(
 
 async def generate_voicestudio_speech(
     text: str,
-    character: str = "tekotok",
+    character: str = "beto",
     output_path: Optional[Path] = None,
     **kwargs,
 ) -> Path:

@@ -98,7 +98,7 @@
 
     const PRESET_EXPLANATIONS = {
       renx_cinematic: '<b>💡 Info Gaya Dipilih (Clippo / Renx Cinematic):</b> Video asli tampil utuh 16:9 di tengah layar (wajah semua pembicara terlihat, tidak terpotong) dengan latar belakang blur estetik, judul besar di atas, dan musik lo-fi pelan. Paling aman untuk podcast 2–3 orang.',
-      tekotok_cartoon: '<b>💡 Info Gaya Dipilih (Tekotok 2D Animasi):</b> Menampilkan karakter kartun Beto 2D yang bicara & bergerak di ruangan kartun, lengkap dengan papan topik di atas dan teks besar di lantai. Cocok untuk konten komedi/cerita animasi.',
+      cartoon_2d: '<b>💡 Info Gaya Dipilih (Kartun 2D Animasi):</b> Menampilkan karakter kartun Beto 2D yang bicara & bergerak di ruangan kartun, lengkap dengan papan topik di atas dan teks besar di lantai. Cocok untuk konten komedi/cerita animasi.',
       hormozi: '<b>💡 Info Gaya Dipilih (Alex Hormozi):</b> Video di-zoom penuh layar vertikal 9:16 dan kamera otomatis mengikuti wajah pembicara. Teks subtitle kuning-hijau besar memantul tiap kata agar penonton betah nonton. Cocok untuk bisnis & motivasi.',
       mrbeast: '<b>💡 Info Gaya Dipilih (MrBeast Style):</b> Video full layar vertikal dengan teks biru cyan & kuning super tebal serta emoji besar yang muncul otomatis. Cocok untuk konten hiburan, challenge, dan klip viral berenergi tinggi.',
       minimal_luxe: '<b>💡 Info Gaya Dipilih (Minimal Luxe):</b> Video full layar vertikal dengan font elegan berwarna emas hangat yang tenang dan berkelas (tanpa efek berlebihan). Cocok untuk obrolan mendalam, finansial, dan podcast serius.',
@@ -645,15 +645,15 @@
       }
     }
 
-    async function handleRenderTekotok() {
+    async function handleRenderCartoon2D() {
       const badge = document.getElementById('statusIndicator');
       const msg = document.getElementById('statusMsg');
       badge.className = "status-badge status-rendering";
       badge.innerText = "MERENDER LUX ANIMATION";
-      msg.innerText = "Remotion GPU (RTX 3050 Direct3D ANGLE) sedang merender Kartun 2D Tekotok...";
+      msg.innerText = "Remotion GPU (RTX 3050 Direct3D ANGLE) sedang merender Kartun 2D Beto...";
 
       try {
-        const res = await fetch('/api/anime/render_tekotok', { method: 'POST' });
+        const res = await fetch('/api/anime/render_cartoon_2d', { method: 'POST' });
         const data = await res.json();
         if (data.status === 'success') {
           loadPreviewVideo(data.filename);
@@ -1535,7 +1535,7 @@
     async function handleAnimeMakerSubmit(e) {
       e.preventDefault();
       const title = (document.getElementById('animeMakerTitle').value || '').trim() || 'ANIMASI 2D CUSTOM';
-      const refVoice = document.getElementById('animeMakerChar').value || 'tekotok';
+      const refVoice = document.getElementById('animeMakerChar').value || 'beto';
       const sceneStyle = document.getElementById('animeMakerScene').value || 'room';
       const text = document.getElementById('animeMakerText').value;
       if (!text.trim()) return alert('Masukkan dialog karakter terlebih dahulu!');
@@ -1652,7 +1652,7 @@
 
       if (!text.trim()) return alert('Masukkan kalimat dialog terlebih dahulu!');
       if (refVoice === 'custom') {
-        return alert('Untuk video animasi 2D otomatis, pilih Beto Tekotok, Martin Vernalta, Malaikat Maut, atau Voice Design.');
+        return alert('Untuk video animasi 2D otomatis, pilih Beto, Martin Vernalta, Malaikat Maut, atau Voice Design.');
       }
 
       const btn = document.getElementById('btnCloneVideoSubmit');

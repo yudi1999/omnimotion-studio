@@ -1,14 +1,14 @@
 import React from "react";
 import { useCurrentFrame } from "remotion";
 
-interface TekotokProps {
+interface CartoonAvatarProps {
   isTalking?: boolean;
   isAngry?: boolean;
   scale?: number;
   flip?: boolean;
 }
 
-export const CartoonTekotok: React.FC<TekotokProps> = ({
+export const CartoonAvatar: React.FC<CartoonAvatarProps> = ({
   isTalking = false,
   isAngry = false,
   scale = 1,
@@ -118,7 +118,7 @@ export const CartoonTekotok: React.FC<TekotokProps> = ({
         {/* 3. Neck */}
         <rect x="175" y="250" width="50" height="45" fill="#FFF5EB" stroke="#000" strokeWidth="7" />
 
-        {/* 4. Head (Classic Tekotok Oval Egg Head) */}
+        {/* 4. Head (Classic Oval Cartoon Head) */}
         <ellipse
           cx="200"
           cy="160"
@@ -129,7 +129,7 @@ export const CartoonTekotok: React.FC<TekotokProps> = ({
           strokeWidth="8"
         />
 
-        {/* 5. Hair (Iconic Tekotok Hair Tuft / Swirl on Top) */}
+        {/* 5. Hair (Signature Cartoon Hair Tuft / Swirl on Top) */}
         <path
           d="M 195,50 Q 180,10 215,20 Q 230,25 210,48 Z"
           fill="#000000"

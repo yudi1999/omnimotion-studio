@@ -31,7 +31,7 @@ def run_pipeline(
     engine: str = "remotion",
     custom_title: Optional[str] = None,
     caption_mode: str = "auto",
-    character_type: str = "tekotok",
+    character_type: str = "beto",
     scene_style: str = "room",
     show_video_window: bool = True,
     script_text: Optional[str] = None,

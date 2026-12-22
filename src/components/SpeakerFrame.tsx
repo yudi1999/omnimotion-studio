@@ -1,7 +1,7 @@
 import React from "react";
 import { OffthreadVideo, staticFile, interpolate, useCurrentFrame } from "remotion";
 import { PresetConfig, FaceTrackPoint, Word } from "../types";
-import { CartoonTekotok } from "./CartoonTekotok";
+import { CartoonAvatar } from "./CartoonAvatar";
 import { CartoonCharacter } from "./CartoonCharacter";
 import { PerspectiveGrid } from "./PerspectiveGrid";
 import { SpeedLines } from "./SpeedLines";
@@ -13,7 +13,7 @@ interface SpeakerFrameProps {
   faceTrack?: FaceTrackPoint[];
   title?: string;
   words?: Word[];
-  characterType?: "tekotok" | "martin" | "reaper";
+  characterType?: "beto" | "martin" | "reaper";
   sceneStyle?: "room" | "cyber_grid" | "viral_action";
 }
 
@@ -23,7 +23,7 @@ export const SpeakerFrame: React.FC<SpeakerFrameProps> = ({
   faceTrack = [],
   title = "",
   words = [],
-  characterType = "tekotok",
+  characterType = "beto",
   sceneStyle = "room",
 }) => {
   const frame = useCurrentFrame();
@@ -31,13 +31,13 @@ export const SpeakerFrame: React.FC<SpeakerFrameProps> = ({
 
   const presetName = (preset?.name || "").toLowerCase();
   const isLetterbox = presetName.includes("renx") || presetName.includes("clippo") || presetName.includes("cinematic");
-  const isTekotok = presetName.includes("tekotok") || presetName.includes("cartoon");
+  const isCartoon2D = presetName.includes("beto") || presetName.includes("cartoon");
   const isSplitScreen = presetName.includes("split");
 
   // =========================================================================
-  // TEKOTOK 2D ANIMATED CARTOON CANVAS (Real Vector Puppet, Room, TopicBoard)
+  // 2D ANIMATED CARTOON CANVAS (Real Vector Puppet, Room, TopicBoard)
   // =========================================================================
-  if (isTekotok) {
+  if (isCartoon2D) {
     const isAngry = (Math.floor(frame / 60) % 2 === 0);
     const zoomScale = isAngry ? 1.24 : 1.15;
     const isCyberGrid = sceneStyle === "cyber_grid";
@@ -167,11 +167,11 @@ export const SpeakerFrame: React.FC<SpeakerFrameProps> = ({
         {/* Dynamic Whiteboard / Key-Point Visual Board in upper-middle space */}
         <CartoonTopicBoard title={title} words={words} />
 
-        {/* Animated 2D Character Puppet (Beto Tekotok / Martin Vernalta / Malaikat Maut) */}
+        {/* Animated 2D Character Puppet (Beto / Martin Vernalta / Malaikat Maut) */}
         <div
           style={{
             position: "absolute",
-            bottom: characterType === "tekotok" ? 360 : 340,
+            bottom: characterType === "beto" ? 360 : 340,
             left: "50%",
             transform: `translateX(-50%) translateY(${bobY}px) scale(${zoomScale})`,
             zIndex: 10,
@@ -182,7 +182,7 @@ export const SpeakerFrame: React.FC<SpeakerFrameProps> = ({
           ) : characterType === "reaper" ? (
             <CartoonCharacter type="reaper" isTalking={true} isShocked={isAngry} scale={1.15} />
           ) : (
-            <CartoonTekotok isTalking={true} isAngry={isAngry} scale={1.15} />
+            <CartoonAvatar isTalking={true} isAngry={isAngry} scale={1.15} />
           )}
         </div>
       </div>

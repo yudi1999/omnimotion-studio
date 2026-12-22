@@ -38,7 +38,7 @@ from services.audio_dsp import apply_mastering, apply_effects_chain, normalize_a
 from services.tts_backend import tag_safe_instruct
 
 CHARACTER_REFS = {
-    "tekotok": {
+    "beto": {
         "ref_audio": str(AUDIO_ANIM_DIR / "ref_beto_expressive.wav"),
         "ref_text": "Mas tuh bisa bedain gak sih, mana perang, mana kompetisi bisnis? Mas, di pasar aja orang sama-sama dagang ikan itu sebelah-sebelahan, mas. Mas juga masih belajar banyak dari Indomaret ama Alfamart.",
         "default_language": "indonesian",
@@ -221,7 +221,7 @@ def get_cached_prompt(model: OmniVoice, ref_audio: str, ref_text: str):
 
 class SynthesizeRequest(BaseModel):
     text: str
-    character: str = "tekotok"
+    character: str = "beto"
     output_path: str
     language: Optional[str] = "indonesian"
     speed: float = 1.0
@@ -291,7 +291,7 @@ def synthesize(req: SynthesizeRequest):
                 wav_tensor = wav_tensor.squeeze(0)
         else:
             char_key = req.character.lower().strip()
-            char_cfg = CHARACTER_REFS.get(char_key, CHARACTER_REFS["tekotok"])
+            char_cfg = CHARACTER_REFS.get(char_key, CHARACTER_REFS["beto"])
             if req.ref_audio:
                 ref_audio = str(req.ref_audio)
                 ref_text = (req.ref_text or "").strip()

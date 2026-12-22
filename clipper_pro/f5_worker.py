@@ -4,7 +4,7 @@ from pathlib import Path
 
 def main():
     parser = argparse.ArgumentParser(description="F5-TTS Voice Cloning Worker")
-    parser.add_argument("--character", type=str, default="tekotok")
+    parser.add_argument("--character", type=str, default="beto")
     parser.add_argument("--text", type=str, required=True)
     parser.add_argument("--output", type=str, required=True)
     args = parser.parse_args()
@@ -37,7 +37,7 @@ def main():
         ref_file = audio_dir / "real_reaper_shout.wav"
         ref_text = "Martin! Kenapa kau cabut nyawa dia?!"
     else:
-        ref_file = audio_dir / "tekotok_ref.wav"
+        ref_file = audio_dir / "char_beto_ref.wav"
         ref_text = "Pasti lu udah ngambil penonton gua, ngambil content creator gua, ngambil business gua!"
 
     f5 = F5TTS(device="cpu")

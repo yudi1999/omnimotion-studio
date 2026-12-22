@@ -21,11 +21,11 @@ AUDIO_ANIM_DIR.mkdir(parents=True, exist_ok=True)
 # Pre-extracted authentic character sound bites from YouTube
 CHARACTER_SOUNDBOARD = [
     {
-        "id": "real_tekotok_beto",
-        "character": "Beto (Tekotok)",
+        "id": "real_beto_beto",
+        "character": "Beto (Beto)",
         "label": "Pasti lu udah ngambil penonton gua, ngambil creator gua!",
-        "file": "tekotok_ref.wav",
-        "url": "/public/audio_anim/tekotok_ref.wav",
+        "file": "char_beto_ref.wav",
+        "url": "/public/audio_anim/char_beto_ref.wav",
         "duration": "5.0s"
     },
     {
@@ -122,7 +122,7 @@ def generate_character_voice(
 ) -> str:
     """
     Generates authentic character voice using VoiceStudio (k2-fsa/OmniVoice on CUDA)
-    with clean Demucs-isolated YouTube character vocal stems (Tekotok / Vernalta).
+    with clean Demucs-isolated YouTube character vocal stems (Beto / Vernalta).
     """
     from clipper_pro.voice_studio_engine import synthesize_voicestudio
     out_path = AUDIO_ANIM_DIR / output_filename

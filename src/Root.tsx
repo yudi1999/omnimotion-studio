@@ -4,8 +4,8 @@ import { PodcastClip } from "./PodcastClip";
 import { PodcastClipProps } from "./types";
 import { CartoonStory } from "./CartoonStory";
 import { ViralMotionVideo } from "./ViralMotionVideo";
-import { TekotokStory } from "./TekotokStory";
-import { TekotokPelopor } from "./TekotokPelopor";
+import { ComicStory } from "./ComicStory";
+import { PioneerStory } from "./PioneerStory";
 import { MotionExplainer } from "./MotionExplainer";
 import { AnimeStudio, AnimeStudioProps } from "./AnimeStudio";
 import { AnimeStudioV2 } from "./AnimeStudioV2";
@@ -101,20 +101,20 @@ export const Root: React.FC = () => {
         height={1920}
       />
 
-      {/* 2D Animated Cartoon: Tekotok Real Character & Authentic YouTube Voice */}
+      {/* 2D Animated Cartoon: 2D Cartoon Character & Expressive Voice */}
       <Composition
-        id="TekotokAnimation"
-        component={TekotokStory}
+        id="ComicAnimation"
+        component={ComicStory}
         durationInFrames={390} // 13.0 seconds @ 30fps
         fps={30}
         width={1080}
         height={1920}
       />
 
-      {/* 2D Animated Cartoon 2: Tekotok Pelopor Konten (Authentic YouTube Stems) */}
+      {/* 2D Animated Cartoon 2: 2D Pioneer Story (Multi-Scene Animation) */}
       <Composition
-        id="TekotokPelopor"
-        component={TekotokPelopor}
+        id="PioneerStory"
+        component={PioneerStory}
         durationInFrames={435} // 14.5 seconds @ 30fps
         fps={30}
         width={1080}
@@ -150,7 +150,7 @@ export const Root: React.FC = () => {
         height={1920}
         defaultProps={{
           title: "FILM ANIMASI 2D",
-          audioSrc: "audio_anim/tekotok_scene1.wav",
+          audioSrc: "audio_anim/comic_scene1.wav",
           durationInSeconds: 10,
           scenes: [],
           fps: 60,
@@ -177,7 +177,7 @@ export const Root: React.FC = () => {
         height={1080}
         defaultProps={{
           title: "PODKABAR",
-          audioSrc: "audio_anim/tekotok_scene1.wav",
+          audioSrc: "audio_anim/comic_scene1.wav",
           durationInSeconds: 10,
           scenes: [],
           fps: 60,
@@ -203,7 +203,7 @@ export const Root: React.FC = () => {
         height={1920}
         defaultProps={{
           title: "PODKABAR V2",
-          audioSrc: "audio_anim/tekotok_scene1.wav",
+          audioSrc: "audio_anim/comic_scene1.wav",
           durationInSeconds: 10,
           scenes: [],
         } as unknown as Record<string, unknown>}
@@ -223,7 +223,7 @@ export const Root: React.FC = () => {
         height={1080}
         defaultProps={{
           title: "PODKABAR V2",
-          audioSrc: "audio_anim/tekotok_scene1.wav",
+          audioSrc: "audio_anim/comic_scene1.wav",
           durationInSeconds: 10,
           scenes: [],
         } as unknown as Record<string, unknown>}
@@ -244,7 +244,7 @@ export const Root: React.FC = () => {
         height={1920}
         defaultProps={{
           title: "PODKABAR: FAKTA TERBARU",
-          audioSrc: "audio_anim/tekotok_scene1.wav",
+          audioSrc: "audio_anim/comic_scene1.wav",
           durationInSeconds: 1,
           scenes: [],
           studioTheme: "futuristic",
@@ -260,7 +260,7 @@ export const Root: React.FC = () => {
         height={720}
         defaultProps={{
           title: "PODKABAR: FAKTA TERBARU",
-          audioSrc: "audio_anim/tekotok_scene1.wav",
+          audioSrc: "audio_anim/comic_scene1.wav",
           durationInSeconds: 1,
           scenes: [],
           studioTheme: "futuristic",

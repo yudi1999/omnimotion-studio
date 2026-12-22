@@ -97,8 +97,8 @@ PRESETS: Dict[str, Dict[str, Any]] = {
         "speaker_radius": 24,
         "speaker_shadow": "0 20px 45px rgba(0,0,0,0.9)"
     },
-    "tekotok_cartoon": {
-        "name": "Tekotok 2D Animasi (Beto On-Screen)",
+    "cartoon_2d": {
+        "name": "Kartun 2D Animasi (Beto On-Screen)",
         "font_family": "'Impact', 'Arial Black', sans-serif",
         "font_size": 64,
         "active_color": "#FFE600",      # Electric Yellow

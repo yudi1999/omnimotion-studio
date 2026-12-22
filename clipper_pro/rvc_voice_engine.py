@@ -3,7 +3,7 @@ RVC Voice Engine: Production Voice Conversion Module
 Combines Indonesian neural base speech synthesis (Edge-TTS) with
 Retrieval-based Voice Conversion (RVC) trained on authentic YouTube stems.
 Supported characters:
-- 'tekotok' / 'beto': Beto Tekotok comic character voice
+- 'beto' / 'beto': Beto comic character voice
 - 'martin' / 'vernalta': Martin Vernalta panicked comic character voice
 """
 import os
@@ -39,10 +39,10 @@ def get_rvc_loader():
 
 def get_character_config(character: str):
     c_lower = character.lower().strip()
-    if c_lower in ("tekotok", "beto", "id-tekotok"):
+    if c_lower in ("beto", "beto", "id-beto"):
         return {
-            "model_path": RVC_WEIGHTS_DIR / "tekotok.pth",
-            "index_path": RVC_LOGS_DIR / "tekotok" / "added_IVF254_Flat_nprobe_1_tekotok_v2.index",
+            "model_path": RVC_WEIGHTS_DIR / "beto.pth",
+            "index_path": RVC_LOGS_DIR / "beto" / "added_IVF254_Flat_nprobe_1_beto_v2.index",
             "base_voice": "id-ID-GadisNeural",
             "pitch_lvl": 3,
             "index_rate": 0.90,
@@ -67,10 +67,10 @@ def get_character_config(character: str):
             "tts_rate": "-5%"
         }
     else:
-        # Default to tekotok
+        # Default to beto
         return {
-            "model_path": RVC_WEIGHTS_DIR / "tekotok.pth",
-            "index_path": RVC_LOGS_DIR / "tekotok" / "added_IVF254_Flat_nprobe_1_tekotok_v2.index",
+            "model_path": RVC_WEIGHTS_DIR / "beto.pth",
+            "index_path": RVC_LOGS_DIR / "beto" / "added_IVF254_Flat_nprobe_1_beto_v2.index",
             "base_voice": "id-ID-GadisNeural",
             "pitch_lvl": 3,
             "index_rate": 0.90,
@@ -80,7 +80,7 @@ def get_character_config(character: str):
 
 async def generate_rvc_speech(
     text: str,
-    character: str = "tekotok",
+    character: str = "beto",
     output_path: Optional[Path] = None,
     pitch_offset: int = 0
 ) -> Path:
@@ -96,7 +96,7 @@ async def generate_rvc_speech(
     )
 
 
-def synthesize_rvc_sync(text: str, character: str = "tekotok", output_path: Optional[Path] = None) -> Path:
+def synthesize_rvc_sync(text: str, character: str = "beto", output_path: Optional[Path] = None) -> Path:
     """Synchronous entry point for FastAPI endpoints and script generators."""
     from clipper_pro.voice_studio_engine import synthesize_voicestudio
     return synthesize_voicestudio(text=text, character=character, output_path=output_path)

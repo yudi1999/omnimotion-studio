@@ -42,7 +42,7 @@ export interface PodcastClipProps {
   faceTrack?: FaceTrackPoint[];
   hideCaptions?: boolean;
   hasBurnedInSubtitles?: boolean;
-  characterType?: "tekotok" | "martin" | "reaper";
+  characterType?: "beto" | "martin" | "reaper";
   sceneStyle?: "room" | "cyber_grid" | "viral_action";
   showVideoWindow?: boolean;
   bgmMode?: "lofi" | "hype" | "none";

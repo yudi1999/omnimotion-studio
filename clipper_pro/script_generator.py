@@ -78,7 +78,7 @@ SCRIPT_TEMPLATES = {
         ],
         "call_to_action": "Follow akun ini untuk cerita dan strategi praktis lainnya setiap hari!"
     },
-    "tekotok": {
+    "beto": {
         "hook_templates": [
             "Woi dengerin! Lu masih mikir {topic} itu susah? Gini ya bambang...",
             "Heh lu pada! Mau sampe kapan bingung perkara {topic}? Dengerin nih!",
@@ -135,12 +135,12 @@ def generate_viral_script(topic: str, style: str = "hormozi", duration_target: s
 async def synthesize_speech(
     text: str,
     output_audio: Path,
-    voice: str = "tekotok",
+    voice: str = "beto",
     rate: str = "+5%"
 ):
     """
     Synthesize text to speech with Character Voice Cloning:
-    - 'tekotok' / 'beto': Cloned voice of YouTube Tekotok's main character
+    - 'beto' / 'beto': Cloned voice of Beto comic character
     - 'martin': Panicked comic character voice (Vernalta)
     - 'reaper': Deep scythe Grim Reaper voice
     - Standard: Edge-TTS voices (id-ID-ArdiNeural, id-ID-GadisNeural, etc.)
@@ -148,9 +148,9 @@ async def synthesize_speech(
     voice_lower = str(voice).lower()
     raw_temp = output_audio.parent / f"raw_tts_{output_audio.name}.mp3"
 
-    if voice_lower in ("tekotok", "beto", "id-tekotok"):
+    if voice_lower in ("beto", "beto", "id-beto"):
         from clipper_pro.voice_studio_engine import generate_voicestudio_speech
-        await generate_voicestudio_speech(text, character="tekotok", output_path=output_audio)
+        await generate_voicestudio_speech(text, character="beto", output_path=output_audio)
 
     elif voice_lower in ("martin", "vernalta", "id-martin"):
         from clipper_pro.voice_studio_engine import generate_voicestudio_speech
@@ -172,7 +172,7 @@ async def synthesize_speech(
 def create_video_from_script(
     script_text: str,
     title: str,
-    voice: str = "tekotok"
+    voice: str = "beto"
 ) -> Path:
     """
     Takes a script text, generates voiceover, creates video footage,
@@ -288,7 +288,7 @@ def generate_explainer_script(topic: str, style: str = "tech_tiktok", duration_s
     except Exception as exc:
         print(f"⚠️ [Explainer AI] 9router fallback ke template lokal: {exc}")
 
-    fallback_preset = "tech_explainer" if style in ("tech_tiktok", "edu_pro") else ("hormozi" if style == "viral_hormozi" else "tekotok")
+    fallback_preset = "tech_explainer" if style in ("tech_tiktok", "edu_pro") else ("hormozi" if style == "viral_hormozi" else "beto")
     fallback_res = generate_viral_script(clean_topic, style=fallback_preset)
     fallback_script = fallback_res.get("full_narration") or ""
     short_title = re.sub(r'[\\/*?:"<>|]', "", clean_topic).strip()[:32].upper() or "MOTION EXPLAINER"

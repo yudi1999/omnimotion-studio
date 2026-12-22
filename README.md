@@ -11,12 +11,12 @@ Programmatic **60 FPS Video & 2D/3D Animation Rendering Engine** built with **Re
 ### 1. Remotion Video & Animation Scenes (`src/`)
 - **`AnimeStudio.tsx` & `AnimeStudioV2.tsx`** — 60 FPS animated studio with active speaker close-up, spotlight dimming, dynamic character aura, and Hero Bento callouts.
 - **`PodtoonStudio.tsx` & `PodtoonStudioV2.tsx`** — Expressive cartoon studio with lip-sync / character rigs (`PodtoonCharacter.tsx`, `PodtoonCharacterV2.tsx`).
-- **`CartoonStory.tsx` & `TekotokStory.tsx` / `TekotokPelopor.tsx`** — Narrative & storytelling 2D animation templates.
+- **`CartoonStory.tsx` & `ComicStory.tsx` / `PioneerStory.tsx`** — Narrative & storytelling 2D animation templates.
 - **`MotionExplainer.tsx` & `ViralMotionVideo.tsx`** — Motion-graphic explainers, kinetic typography, and short-form vertical compositions.
 - **`PodcastClip.tsx`, `QuoteStatus.tsx`, & `PodcastThumbnail.tsx`** — Automated podcast clipping, quote cards, and thumbnail compositions.
 
 ### 2. Modular Visual Components (`src/components/`)
-- **Characters & Stages:** `CartoonCharacter.tsx`, `CartoonTekotok.tsx`, `StudioCharacter.tsx`, `StudioBackground.tsx`, `Podcast3DStage.tsx`, `PodcastMotionStage.tsx`, `PerspectiveGrid.tsx`
+- **Characters & Stages:** `CartoonCharacter.tsx`, `CartoonAvatar.tsx`, `StudioCharacter.tsx`, `StudioBackground.tsx`, `Podcast3DStage.tsx`, `PodcastMotionStage.tsx`, `PerspectiveGrid.tsx`
 - **Motion & Data Overlays:** `DynamicCaptions.tsx`, `AudioVisualizer.tsx`, `NewsClipCutaway.tsx`, `AnimatedPanicMeter.tsx`, `CartoonTopicBoard.tsx`, `StoryIllustration.tsx`, `AiMotionOverlay.tsx`, `BRollOverlay.tsx`, `HookBanner.tsx`, `SpeakerFrame.tsx`, `SpeedLines.tsx`, `ProgressBar.tsx`
 
 ### 3. Python Pipeline & Web Dashboard (`clipper_pro/` & root)

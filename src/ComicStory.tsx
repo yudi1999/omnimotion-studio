@@ -1,9 +1,9 @@
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, Sequence, spring, useVideoConfig } from "remotion";
-import { CartoonTekotok } from "./components/CartoonTekotok";
+import { CartoonAvatar } from "./components/CartoonAvatar";
 import { SpeedLines } from "./components/SpeedLines";
 
-export const TekotokStory: React.FC = () => {
+export const ComicStory: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -134,7 +134,7 @@ export const TekotokStory: React.FC = () => {
       {/* SCENE 1: Beto Angry at Traitor (Frames 0 - 105 / 3.5s)                     */}
       {/* ========================================================================= */}
       <Sequence from={0} durationInFrames={105}>
-        <Audio src={staticFile("audio_anim/tekotok_scene1.wav")} volume={1.0} />
+        <Audio src={staticFile("audio_anim/comic_scene1.wav")} volume={1.0} />
         <SpeedLines color="#FF0055" opacity={0.6} />
 
         {/* Beto Shouting & Pointing Finger */}
@@ -151,7 +151,7 @@ export const TekotokStory: React.FC = () => {
                 zIndex: 30,
               }}
             >
-              <CartoonTekotok isTalking={true} isAngry={true} scale={1.2} />
+              <CartoonAvatar isTalking={true} isAngry={true} scale={1.2} />
             </div>
           );
         })()}
@@ -200,7 +200,7 @@ export const TekotokStory: React.FC = () => {
       {/* SCENE 2: Beto Dramatic Close-Up Rant (Frames 105 - 255 / 5.0s)            */}
       {/* ========================================================================= */}
       <Sequence from={105} durationInFrames={150}>
-        <Audio src={staticFile("audio_anim/tekotok_scene2.wav")} volume={1.0} />
+        <Audio src={staticFile("audio_anim/comic_scene2.wav")} volume={1.0} />
         <SpeedLines color="#FFE600" opacity={0.5} />
 
         {/* Beto Close-Up Screaming with Camera Vibration */}
@@ -219,7 +219,7 @@ export const TekotokStory: React.FC = () => {
                 zIndex: 35,
               }}
             >
-              <CartoonTekotok isTalking={true} isAngry={true} scale={1} />
+              <CartoonAvatar isTalking={true} isAngry={true} scale={1} />
             </div>
           );
         })()}
@@ -283,7 +283,7 @@ export const TekotokStory: React.FC = () => {
       {/* SCENE 3: Sarcastic Confrontation (Frames 255 - 390 / 4.5s)                 */}
       {/* ========================================================================= */}
       <Sequence from={255} durationInFrames={135}>
-        <Audio src={staticFile("audio_anim/tekotok_scene3.wav")} volume={1.0} />
+        <Audio src={staticFile("audio_anim/comic_scene3.wav")} volume={1.0} />
 
         {/* Beto standing bewildered on the right */}
         <div
@@ -295,7 +295,7 @@ export const TekotokStory: React.FC = () => {
             zIndex: 30,
           }}
         >
-          <CartoonTekotok isTalking={true} isAngry={false} scale={1} />
+          <CartoonAvatar isTalking={true} isAngry={false} scale={1} />
         </div>
 
         {/* Comic Subtitles */}

@@ -182,7 +182,7 @@ class ScriptGenerateRequest(BaseModel):
 class ScriptRenderRequest(BaseModel):
     text: str
     title: str
-    voice: str = "tekotok"
+    voice: str = "beto"
     preset: str = "hormozi"
 
 
@@ -410,9 +410,9 @@ async def api_script_render(req: ScriptRenderRequest):
                 title=req.title,
                 voice=req.voice
             )
-            chosen_preset = req.preset or "tekotok_cartoon"
+            chosen_preset = req.preset or "cartoon_2d"
             v_low = req.voice.lower()
-            char_type = "martin" if "martin" in v_low else "reaper" if "reaper" in v_low else "tekotok"
+            char_type = "martin" if "martin" in v_low else "reaper" if "reaper" in v_low else "beto"
 
             out_filename = f"script_{chosen_preset}_{base_video.stem}.mp4"
             out_path = run_pipeline(
@@ -482,7 +482,7 @@ async def get_rendered_video(filename: str):
 
 
 class VoiceCloneRequest(BaseModel):
-    ref_voice: str = "tekotok"
+    ref_voice: str = "beto"
     text: str
     language: str = "indonesian"
     speed: float = 1.0
@@ -496,7 +496,7 @@ class VoiceCloneRequest(BaseModel):
 async def api_clone_voice(req: VoiceCloneRequest):
     try:
         from clipper_pro.voice_studio_engine import generate_voicestudio_speech
-        safe_name = req.ref_voice if req.ref_voice in ("tekotok", "martin", "reaper", "tech_narrator", "design") else "custom"
+        safe_name = req.ref_voice if req.ref_voice in ("beto", "martin", "reaper", "tech_narrator", "design") else "custom"
         out_path = AUDIO_ANIM_DIR / f"cloned_{safe_name}.wav"
         await generate_voicestudio_speech(
             text=req.text,
@@ -831,7 +831,7 @@ async def api_clear_logs():
 
 
 class AnimeVideoRequest(BaseModel):
-    ref_voice: str = "tekotok"
+    ref_voice: str = "beto"
     text: str
     title: str = "ANIMASI 2D CUSTOM"
     scene_style: str = "room"
@@ -850,7 +850,7 @@ async def api_anime_generate_video(req: AnimeVideoRequest):
         import subprocess
         from clipper_pro.voice_studio_engine import generate_voicestudio_speech
 
-        safe_name = req.ref_voice if req.ref_voice in ("tekotok", "martin", "reaper", "tech_narrator", "design") else "tekotok"
+        safe_name = req.ref_voice if req.ref_voice in ("beto", "martin", "reaper", "tech_narrator", "design") else "beto"
         wav_path = AUDIO_ANIM_DIR / f"anime_gen_{safe_name}.wav"
 
         print(f"🎙️ [Animasi 2D] Mensintesis suara '{safe_name}' via VoiceStudio OmniVoice...")
@@ -890,8 +890,8 @@ async def api_anime_generate_video(req: AnimeVideoRequest):
             ]
             subprocess.run(cmd_ffmpeg, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, check=True)
 
-            char_type = req.ref_voice if req.ref_voice in ("tekotok", "martin", "reaper") else "tekotok"
-            chosen_preset = "motion_explainer" if req.scene_style == "motion_explainer" else "tekotok_cartoon"
+            char_type = req.ref_voice if req.ref_voice in ("beto", "martin", "reaper") else "beto"
+            chosen_preset = "motion_explainer" if req.scene_style == "motion_explainer" else "cartoon_2d"
             out_filename = f"anime_2d_{safe_name}_{clean_title}.mp4"
             run_pipeline(
                 video_path=base_video,
@@ -917,16 +917,16 @@ async def api_anime_generate_video(req: AnimeVideoRequest):
         return JSONResponse({"status": "error", "error": str(e)}, status_code=500)
 
 
-@app.post("/api/anime/render_tekotok")
-async def api_render_tekotok():
+@app.post("/api/anime/render_cartoon_2d")
+async def api_render_cartoon_2d():
     try:
         def _do_render():
             cmd = [
                 "npx.cmd" if sys.platform == "win32" else "npx",
                 "remotion", "render",
                 "src/index.ts",
-                "TekotokAnimation",
-                "output/animasi_tekotok_asli.mp4",
+                "ComicAnimation",
+                "output/animasi_cartoon_2d.mp4",
                 "--gl=angle",
                 "--hardware-acceleration=if-possible",
                 "--image-format=jpeg",
@@ -937,8 +937,8 @@ async def api_render_tekotok():
             run_logged_subprocess(cmd, check=True)
 
         await asyncio.to_thread(_do_render)
-        cap_extra = await asyncio.to_thread(_attach_auto_captions, "animasi_tekotok_asli.mp4", title="ANIMASI TEKOTOK ASLI")
-        return {"status": "success", "filename": "animasi_tekotok_asli.mp4", **cap_extra}
+        cap_extra = await asyncio.to_thread(_attach_auto_captions, "animasi_cartoon_2d.mp4", title="ANIMASI KARTUN 2D")
+        return {"status": "success", "filename": "animasi_cartoon_2d.mp4", **cap_extra}
     except Exception as e:
         return JSONResponse({"status": "error", "error": str(e)}, status_code=500)
 

@@ -1,9 +1,9 @@
 import React from "react";
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame, Sequence, spring, useVideoConfig } from "remotion";
-import { CartoonTekotok } from "./components/CartoonTekotok";
+import { CartoonAvatar } from "./components/CartoonAvatar";
 import { SpeedLines } from "./components/SpeedLines";
 
-export const TekotokPelopor: React.FC = () => {
+export const PioneerStory: React.FC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -114,7 +114,7 @@ export const TekotokPelopor: React.FC = () => {
       {/* SCENE 1: Kompetisi Bisnis (Frames 0 - 120 / 4.0s)                          */}
       {/* ========================================================================= */}
       <Sequence from={0} durationInFrames={120}>
-        <Audio src={staticFile("audio_anim/tekotok_kompetisi.wav")} volume={1.0} />
+        <Audio src={staticFile("audio_anim/pioneer_scene1.wav")} volume={1.0} />
         <SpeedLines color="#EF4444" count={25} />
 
         <div
@@ -126,7 +126,7 @@ export const TekotokPelopor: React.FC = () => {
             zIndex: 30,
           }}
         >
-          <CartoonTekotok isTalking={true} isAngry={true} scale={1} />
+          <CartoonAvatar isTalking={true} isAngry={true} scale={1} />
         </div>
 
         {/* Subtitles */}
@@ -164,7 +164,7 @@ export const TekotokPelopor: React.FC = () => {
       {/* SCENE 2: Mas di Pasar (Frames 120 - 315 / 6.5s)                           */}
       {/* ========================================================================= */}
       <Sequence from={120} durationInFrames={195}>
-        <Audio src={staticFile("audio_anim/tekotok_pasar.wav")} volume={1.0} />
+        <Audio src={staticFile("audio_anim/pioneer_scene2.wav")} volume={1.0} />
 
         <div
           style={{
@@ -175,7 +175,7 @@ export const TekotokPelopor: React.FC = () => {
             zIndex: 30,
           }}
         >
-          <CartoonTekotok isTalking={true} isAngry={false} scale={1} />
+          <CartoonAvatar isTalking={true} isAngry={false} scale={1} />
         </div>
 
         {/* Subtitles */}
@@ -213,7 +213,7 @@ export const TekotokPelopor: React.FC = () => {
       {/* SCENE 3: Gue Pelopor (Frames 315 - 435 / 4.0s)                            */}
       {/* ========================================================================= */}
       <Sequence from={315} durationInFrames={120}>
-        <Audio src={staticFile("audio_anim/tekotok_pelopor.wav")} volume={1.0} />
+        <Audio src={staticFile("audio_anim/pioneer_scene3.wav")} volume={1.0} />
         <SpeedLines color="#F59E0B" count={30} />
 
         <div
@@ -225,7 +225,7 @@ export const TekotokPelopor: React.FC = () => {
             zIndex: 30,
           }}
         >
-          <CartoonTekotok isTalking={true} isAngry={true} scale={1} />
+          <CartoonAvatar isTalking={true} isAngry={true} scale={1} />
         </div>
 
         {/* Subtitles */}

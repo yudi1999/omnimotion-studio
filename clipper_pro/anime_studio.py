@@ -2361,7 +2361,7 @@ def render_anime_story(
     prev_char_id = ""
     prev_dialog_str = ""
     for idx, sc in enumerate(scenes, 1):
-        char_id = sc.get("character", "tekotok")
+        char_id = sc.get("character", "beto")
         scene_style = sc.get("sceneStyle", "room")
         mood = sc.get("mood", "normal")
         dialog = (sc.get("dialog") or "").strip()

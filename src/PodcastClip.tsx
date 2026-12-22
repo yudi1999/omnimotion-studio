@@ -16,7 +16,7 @@ export const PodcastClip: React.FC<PodcastClipProps> = ({
   waveform,
   faceTrack,
   hideCaptions = false,
-  characterType = "tekotok",
+  characterType = "beto",
   sceneStyle = "room",
 }) => {
   const resolvedSrc = videoSrc.startsWith("http") ? videoSrc : staticFile(videoSrc);
