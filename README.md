@@ -36,6 +36,37 @@ Programmatic **60 FPS Video & 2D/3D Animation Rendering Engine** built with **Re
 - **FFmpeg** installed and available in `PATH`
 
 ### Installation & Run
+
+#### Windows (PowerShell)
+```powershell
+# 0. (If needed) Install Node.js, Python, and FFmpeg via winget, then restart PowerShell
+winget install OpenJS.NodeJS.LTS
+winget install Python.Python.3.12
+winget install Gyan.FFmpeg
+
+# 1. Clone the repository
+git clone https://github.com/yudi1999/omnimotion-studio.git
+cd omnimotion-studio
+
+# 2. Install Remotion / Node dependencies
+npm install
+
+# 3. Create & activate Python virtual environment, then install dependencies
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+
+# 4. Configure environment variables
+Copy-Item .env.example .env
+# Open .env and fill in GROQ_API_KEY (or compatible OpenAI-format router key)
+
+# 5. Launch the Web Dashboard (opens on http://127.0.0.1:8000)
+python dashboard.py
+```
+
+> **Windows Note:** If `.\.venv\Scripts\Activate.ps1` is blocked by execution policy, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or run `.\.venv\Scripts\python.exe dashboard.py` directly. Copy the `OMNIMOTION_API_KEY` printed in the terminal when logging into the dashboard UI.
+
+#### macOS / Linux (Bash)
 ```bash
 # 1. Clone the repository
 git clone https://github.com/yudi1999/omnimotion-studio.git
@@ -44,14 +75,16 @@ cd omnimotion-studio
 # 2. Install Remotion / Node dependencies
 npm install
 
-# 3. Install Python dependencies
+# 3. Create & activate Python virtual environment, then install dependencies
+python3 -m venv .venv
+source .venv/bin/activate
 pip install -r requirements.txt
 
 # 4. Configure environment variables
 cp .env.example .env
 # Edit .env and add your GROQ_API_KEY (or compatible OpenAI-format router key)
 
-# 5. Launch the Web Dashboard
+# 5. Launch the Web Dashboard (opens on http://127.0.0.1:8000)
 python dashboard.py
 ```
 
