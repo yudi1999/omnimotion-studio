@@ -59,6 +59,22 @@ python dashboard.py
 
 ---
 
+## Hardware & Render Performance Tiers
+
+Remotion renders frames via headless Chromium + FFmpeg, while optional local voice-cloning (`VoiceStudio` / `F5-TTS` / `RVC`) uses PyTorch CUDA. Choose the tier that matches your target workflow:
+
+| Tier | CPU | RAM | GPU (VRAM) | Storage | What Runs Smoothly |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **1. Entry / Minimum** *(2D + Cloud TTS)* | 4-core / 8-thread (Intel i5 Gen 10+ / Ryzen 5 3500U+) | **8 GB** *(close heavy apps while rendering)* | Integrated GPU (iGPU) | 10 GB free SSD | Web Dashboard, `Edge-TTS` + Groq LLM script gen, 2D scenes (`QuoteStatus`, `PodcastClip`, `CartoonStory`) at **30 FPS / 1080p** (slower render, ~2–4× real-time). |
+| **2. Recommended** *(Stable 60 FPS + 3D Stage)* | 6–8 cores (Intel i5/i7 Gen 12+ / Ryzen 5 5600+ / Apple M1+) | **16 GB** | Dedicated GPU **4–6 GB VRAM** (e.g., GTX 1650 / RTX 3050) | 20 GB+ NVMe SSD | Smooth **60 FPS 1080p** rendering for `AnimeStudio`, `PodtoonStudio`, `MotionExplainer`, `Podcast3DStage` (Three.js), plus **local GPU voice cloning** (RTX 3050+ CUDA). |
+| **3. Pro / Heavy Batch** *(Multi-Scene & 4K)* | 8–16+ cores (Intel i7/i9 Gen 13+ / Ryzen 7/9 7700+ / Apple M2/M3 Pro+) | **32 GB+** | **8–12+ GB VRAM** (RTX 3060 / 4060 Ti / 4070+) | 50 GB+ NVMe SSD | Fast parallel Remotion concurrency, long multi-scene `AnimeStudioV2` films, high-bitrate 60 FPS / 4K exports, and simultaneous LLM + GPU TTS workers without thermal throttling. |
+
+> **Tips for Lower-Spec Laptops (8 GB RAM / iGPU):**
+> - Render **2D compositions** at `30 FPS` instead of `60 FPS` and lower `--concurrency` (e.g. `1` or `2` workers) to prevent Chromium out-of-memory crashes.
+> - Use **Edge-TTS** instead of local PyTorch voice workers.
+
+---
+
 ## Author & Showcase
 - **Builder & Creator:** Yudi Pratama
 - **YouTube Channel:** [youtube.com/@podkabar](https://www.youtube.com/@podkabar)
